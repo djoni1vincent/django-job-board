@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Vacancies{% endblock %}
+
+{% block content %}
+    <h1>Vacancies</h1>
+    <p><a href="{% url 'jobs:job-create' %}">Create a new job</a></p>
+
+    {% if object_list %}
+        <div class="job-grid">
+            {% for job in object_list %}
+                <article class="job-card">
+                    <h2> <a href="{% url 'jobs:job-detail' job.pk %}">{{ job.title }}</a></h2>
+                    <p class="job-meta">{{ job.company }} · {{ job.location }}</p>
+                    <span class="job-industry">{{ job.industry }}</span>
+                    <p class="job-description">{{ job.description|truncatewords:25 }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No vacancies yet.</p>
+    {% endif %}
+{% endblock %}

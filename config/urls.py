@@ -14,12 +14,16 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import include, path
+from django.views.generic import RedirectView
 
+RedirectView.as_view(url="/new-path/")
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('jobs/', include('jobs.urls')),
-    path('subscriptions/', include('subscriptions.urls')),
-    path('notifications/', include('notifications.urls')),
+    path("", RedirectView.as_view(url="jobs/")),
+    path("admin/", admin.site.urls),
+    path("jobs/", include("jobs.urls")),
+    path("subscriptions/", include("subscriptions.urls")),
+    path("notifications/", include("notifications.urls")),
 ]

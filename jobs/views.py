@@ -1,4 +1,4 @@
-from django.urls import reverse_lazy
+from django.db.models import Q
 from django.views.generic import CreateView, DeleteView, DetailView, ListView
 
 from .models import Job
@@ -7,6 +7,17 @@ from .models import Job
 class JobListView(ListView):
     model = Job
     template_name = "jobs/job_list.html"
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        q = self.request.GET.get("q")
+        if q:
+            queryset = queryset.filter(
+                Q(title__icontains=q)
+                | Q(description__icontains=q)
+                | Q(industry__icontains=q)
+            )
+        return queryset
 
 
 class JobDetailView(DetailView):

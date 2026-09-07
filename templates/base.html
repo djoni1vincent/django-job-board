@@ -9,6 +9,10 @@
 <body>
     <header class="site-header">
         <a href="{% url 'jobs:job-list' %}" class="logo">Job Board</a>
+        <form method="get" action="{% url 'jobs:job-list' %}">
+            <input type="text" name="q" placeholder="Search...">
+            <button type="submit">Search</button>
+        </form>
     </header>
 
     <main class="container">

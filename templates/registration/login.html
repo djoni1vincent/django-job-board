@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Log In</h2>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Login</button>
+</form>
+
+{# Optional: Provides an automatic return location after logging in #}
+<input type="hidden" name="next" value="{{ next }}">
+{% endblock %}

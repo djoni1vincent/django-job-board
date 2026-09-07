@@ -16,14 +16,21 @@ Including another URLconf
 """
 
 from django.contrib import admin
+from django.contrib.auth import views as auth_views
 from django.urls import include, path
 from django.views.generic import RedirectView
 
 RedirectView.as_view(url="/new-path/")
 urlpatterns = [
-    path("", RedirectView.as_view(url="jobs/")),
+    path("", RedirectView.as_view(url="jobs/"), name="home"),
     path("admin/", admin.site.urls),
     path("jobs/", include("jobs.urls")),
     path("subscriptions/", include("subscriptions.urls")),
     path("notifications/", include("notifications.urls")),
+    path(
+        "login/",
+        auth_views.LoginView.as_view(template_name="registration/login.html"),
+        name="login",
+    ),
+    path("logout/", auth_views.LogoutView.as_view(), name="logout"),
 ]

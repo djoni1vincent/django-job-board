@@ -13,6 +13,16 @@
             <input type="text" name="q" placeholder="Search...">
             <button type="submit">Search</button>
         </form>
+            {% if user.is_authenticated %}
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">Log Out</button>
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}" class="login">Login</a>
+            {% endif %}
+
+        </form>
     </header>
 
     <main class="container">
